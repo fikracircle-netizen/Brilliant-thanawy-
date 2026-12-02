@@ -5,5 +5,3 @@
 .DS_Store
 node_modules/
 
-# Bundled contacts — kept out of the public repo
-contacts.js
