@@ -147,7 +147,7 @@
 
   function openHome() {
     agent = null;
-    els.list.hidden = true; els.home.hidden = false;
+    els.list.hidden = true; lockEls.screen.hidden = true; els.home.hidden = false;
     document.title = 'Brilliant Telesales';
     for (const a of Object.keys(AGENTS)) {
       const d = load(a);
@@ -157,7 +157,45 @@
     }
   }
 
+  // ---------- Password ----------
+  // Simple gate in the browser — it stops casual access, it is not real security.
+  const PIN = '12345';
+  const unlockKey = (a) => `bt.unlocked.${a}`;
+  const isUnlocked = (a) => { try { return localStorage.getItem(unlockKey(a)) === '1'; } catch (_) { return false; } };
+  const lockEls = { screen: $('#lock'), title: $('#lock-title'), form: $('#lock-form'), pin: $('#pin'), err: $('#lock-err') };
+
+  function openLock(a) {
+    agent = null;
+    els.home.hidden = true; els.list.hidden = true; lockEls.screen.hidden = false;
+    lockEls.title.textContent = AGENTS[a].title;
+    lockEls.pin.value = ''; lockEls.err.hidden = true;
+    lockEls.form.dataset.agent = a;
+    document.title = AGENTS[a].title + ' — Brilliant';
+    setTimeout(() => lockEls.pin.focus(), 50);
+  }
+
+  lockEls.form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const a = lockEls.form.dataset.agent;
+    if (EN_DIGITS(lockEls.pin.value.trim()) === PIN) {
+      try { localStorage.setItem(unlockKey(a), '1'); } catch (_) {}
+      lockEls.pin.blur();
+      openList(a);
+    } else {
+      lockEls.err.hidden = false; lockEls.pin.value = ''; lockEls.pin.focus();
+      if (navigator.vibrate) navigator.vibrate(120);
+    }
+  });
+
+  function lockList() {
+    closeSheets();
+    try { localStorage.removeItem(unlockKey(agent)); } catch (_) {}
+    location.hash = '';
+  }
+
   function openList(a) {
+    if (!isUnlocked(a)) { openLock(a); return; }
+    lockEls.screen.hidden = true;
     if (agent !== a) { filter = 'all'; query = ''; els.search.value = ''; }
     agent = a; data = load(a);
     els.home.hidden = true; els.list.hidden = false;
@@ -404,6 +442,7 @@
     else if (d.action === 'import') pickFile();
     else if (d.action === 'export') exportCsv();
     else if (d.action === 'clear') clearList();
+    else if (d.action === 'lock') lockList();
   });
 
   els.saveNote.addEventListener('click', () => sheetId && saveNoteOnly());

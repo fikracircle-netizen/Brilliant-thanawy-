@@ -149,6 +149,18 @@ a { color: inherit; text-decoration: none; }
 
 .empty { text-align: center; padding: 40px 20px; }
 
+/* ---------- Password ---------- */
+#lock { min-height: 100dvh; }
+.lock-form { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 24px; }
+.lock-form label { font-weight: 700; font-size: 18px; margin-top: 8px; }
+#pin {
+  width: 100%; max-width: 280px; height: 56px; border-radius: 14px; border: 1px solid var(--line);
+  background: #fff; text-align: center; font-size: 26px; letter-spacing: 8px; outline: none; direction: ltr;
+}
+#pin:focus { border-color: var(--blue); }
+.lock-err { margin: 0; color: var(--red); font-weight: 700; }
+.lock-form .btn { max-width: 280px; }
+
 /* ---------- Buttons ---------- */
 .btn {
   min-height: 48px; padding: 0 18px; border-radius: 12px; font-weight: 700;
@@ -204,6 +216,6 @@ a { color: inherit; text-decoration: none; }
 @keyframes fade { from { opacity: 0; } }
 
 @media (min-width: 640px) {
-  #home, #list { max-width: 560px; margin: 0 auto; }
+  #home, #list, #lock { max-width: 560px; margin: 0 auto; }
   .sheet-body { max-width: 560px; margin: 0 auto; }
 }

@@ -37,6 +37,22 @@
     <p class="privacy">البيانات محفوظة على هذا الجهاز فقط</p>
   </main>
 
+  <!-- Password -->
+  <main id="lock" class="screen" hidden>
+    <header class="bar">
+      <a href="#" class="icon-btn" aria-label="رجوع">&#x2192;</a>
+      <h2 id="lock-title"></h2>
+      <span class="icon-btn"></span>
+    </header>
+    <form id="lock-form" class="lock-form" autocomplete="off">
+      <img src="icons/icon.svg" alt="" class="logo">
+      <label for="pin">أدخل كلمة السر</label>
+      <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" enterkeyhint="go">
+      <p id="lock-err" class="lock-err" hidden>كلمة السر غير صحيحة</p>
+      <button class="btn primary block" type="submit">دخول</button>
+    </form>
+  </main>
+
   <!-- List -->
   <main id="list" class="screen" hidden>
     <header class="bar">
@@ -90,6 +106,7 @@
       <div class="grab"></div>
       <button class="btn block" data-action="import">استيراد / تحديث ملف TXT</button>
       <button class="btn block" data-action="export">تصدير النتائج (CSV)</button>
+      <button class="btn block" data-action="lock">قفل الصفحة</button>
       <button class="btn block danger" data-action="clear">حذف القائمة من الجهاز</button>
       <button class="btn block ghost" data-close>إغلاق</button>
     </div>
