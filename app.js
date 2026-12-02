@@ -82,6 +82,13 @@
   const telHref = (p) => 'tel:' + EN_DIGITS(p).replace(/[^\d+]/g, '');
   // Inside an embedded preview, the frame can't navigate itself to tel:, so open it in a new context.
   const FRAMED = (() => { try { return window.self !== window.top; } catch (_) { return true; } })();
+  // wa.me needs the international number with no "+" or leading 0 (Egypt: 01x → 201x).
+  const waHref = (p) => {
+    let d = digits(p);
+    if (d.startsWith('00')) d = d.slice(2);
+    else if (d.startsWith('0')) d = '20' + d.slice(1);
+    return 'https://wa.me/' + d;
+  };
   const TEL_TARGET = FRAMED ? ' target="_blank" rel="noopener"' : '';
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const normAr = (s) => String(s).toLowerCase()
@@ -162,6 +169,7 @@
   }
 
   // ---------- Render ----------
+  const WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
   const PHONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
 
   function matches(c) {
@@ -205,6 +213,7 @@
         ${meta.length ? `<div class="c-meta">${meta.join('')}</div>` : ''}
         ${r.note ? `<div class="c-note">${esc(r.note)}</div>` : ''}
       </div>
+      <a class="wa" href="${esc(waHref(c.phone))}" target="_blank" rel="noopener" aria-label="واتساب ${esc(c.name)}">${WA_SVG}</a>
       ${action}
     </li>`;
   }
