@@ -51,6 +51,16 @@
       const d = JSON.parse(localStorage.getItem(key(agent)));
       if (d && Array.isArray(d.contacts)) return { contacts: d.contacts, records: d.records || {} };
     } catch (_) {}
+    // First open on this device: use the bundled list if the app ships with one.
+    const bundled = window.BT_CONTACTS && window.BT_CONTACTS[agent];
+    if (bundled) {
+      const contacts = parseTxt(bundled);
+      if (contacts.length) {
+        const d = { contacts, records: {} };
+        save(agent, d);
+        return d;
+      }
+    }
     return empty();
   }
   function save(agent, data) {
