@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B4DB3">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="بريليانت">
+  <meta name="format-detection" content="telephone=no">
+  <title>Brilliant Telesales</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Home -->
+  <main id="home" class="screen">
+    <header class="home-head">
+      <img src="icons/icon.svg" alt="" class="logo">
+      <h1>Brilliant Thanawy</h1>
+      <p>مكالمات المبيعات</p>
+    </header>
+    <div class="agents">
+      <a href="#mac" class="agent-btn" data-agent="mac">
+        <span class="agent-name">Mac</span>
+        <span class="agent-meta" id="meta-mac"></span>
+      </a>
+      <a href="#mina" class="agent-btn" data-agent="mina">
+        <span class="agent-name">Mina</span>
+        <span class="agent-meta" id="meta-mina"></span>
+      </a>
+    </div>
+    <p class="privacy">البيانات محفوظة على هذا الجهاز فقط</p>
+  </main>
+
+  <!-- List -->
+  <main id="list" class="screen" hidden>
+    <header class="bar">
+      <a href="#" class="icon-btn" aria-label="رجوع">&#x2192;</a>
+      <h2 id="list-title"></h2>
+      <button class="icon-btn" id="menu-btn" aria-label="خيارات">&#x22EE;</button>
+    </header>
+
+    <section class="stats">
+      <div><b id="st-total">0</b><span>الإجمالي</span></div>
+      <div><b id="st-done">0</b><span>تم</span></div>
+      <div><b id="st-left">0</b><span>متبقي</span></div>
+      <div class="sub"><b id="st-sub">0</b><span>اشترك</span></div>
+    </section>
+
+    <div class="tools">
+      <input id="search" type="search" placeholder="بحث بالاسم أو الرقم" autocomplete="off" enterkeyhint="search">
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <ul id="contacts" class="contacts"></ul>
+
+    <div id="empty" class="empty" hidden>
+      <p>لا توجد أرقام بعد.</p>
+      <p class="muted">استورد ملف <b id="empty-file"></b> من هاتفك.</p>
+      <button class="btn primary" data-action="import">استيراد ملف TXT</button>
+    </div>
+    <p id="no-match" class="empty muted" hidden>لا توجد نتائج</p>
+  </main>
+
+  <!-- Outcome sheet -->
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-body" role="dialog" aria-modal="true" aria-labelledby="sheet-name">
+      <div class="grab"></div>
+      <h3 id="sheet-name"></h3>
+      <p id="sheet-phone" class="phone" dir="ltr"></p>
+      <div class="outcomes" id="outcomes"></div>
+      <textarea id="note" rows="2" placeholder="ملاحظات (اختياري)"></textarea>
+      <div class="sheet-actions">
+        <button class="btn" id="save-note">حفظ الملاحظة فقط</button>
+        <button class="btn ghost" data-close>إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu sheet -->
+  <div id="menu" class="sheet" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-body">
+      <div class="grab"></div>
+      <button class="btn block" data-action="import">استيراد / تحديث ملف TXT</button>
+      <button class="btn block" data-action="export">تصدير النتائج (CSV)</button>
+      <button class="btn block danger" data-action="clear">حذف القائمة من الجهاز</button>
+      <button class="btn block ghost" data-close>إغلاق</button>
+    </div>
+  </div>
+
+  <input type="file" id="file" accept=".txt,text/plain" hidden>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

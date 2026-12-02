@@ -1,0 +1,6 @@
+# Contact lists stay on the phone only — never commit them
+*.txt
+!robots.txt
+*.csv
+.DS_Store
+node_modules/
