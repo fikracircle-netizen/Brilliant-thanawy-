@@ -80,6 +80,9 @@
   const EN_DIGITS = (s) => String(s).replace(/[٠-٩]/g, (d) => AR_DIGITS.indexOf(d)).replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
   const digits = (s) => EN_DIGITS(s).replace(/\D/g, '');
   const telHref = (p) => 'tel:' + EN_DIGITS(p).replace(/[^\d+]/g, '');
+  // Inside an embedded preview, the frame can't navigate itself to tel:, so open it in a new context.
+  const FRAMED = (() => { try { return window.self !== window.top; } catch (_) { return true; } })();
+  const TEL_TARGET = FRAMED ? ' target="_blank" rel="noopener"' : '';
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const normAr = (s) => String(s).toLowerCase()
     .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[ً-ْـ]/g, '');
@@ -194,7 +197,7 @@
     if (r.ts) meta.push(`<span>${esc(fmtTime(r.ts))}</span>`);
     const action = done
       ? `<button class="undo" data-undo="${c.id}">تراجع</button>`
-      : `<a class="call" href="${esc(telHref(c.phone))}" data-call="${c.id}" aria-label="اتصال بـ ${esc(c.name)}">${PHONE_SVG}</a>`;
+      : `<a class="call" href="${esc(telHref(c.phone))}"${TEL_TARGET} data-call="${c.id}" aria-label="اتصال بـ ${esc(c.name)}">${PHONE_SVG}</a>`;
     return `<li class="${cls.join(' ')}">
       <div class="c-main" data-open="${c.id}">
         <div class="c-name">${idx}. ${esc(c.name)}</div>
@@ -254,7 +257,8 @@
     sheetId = id;
     const r = rec(id);
     els.sheetName.textContent = c.name;
-    els.sheetPhone.textContent = c.phone;
+    els.sheetPhone.innerHTML = `<a href="${esc(telHref(c.phone))}"${TEL_TARGET}>${esc(c.phone)}</a>
+      <button type="button" class="copy" data-copy="${esc(c.phone)}">نسخ</button>`;
     els.note.value = r.note || '';
     els.outcomes.innerHTML = OUTCOME_ORDER.map((k, i) =>
       `<button class="outcome s-${k}${r.status === k ? ' cur' : ''}${i === OUTCOME_ORDER.length - 1 ? ' wide' : ''}" data-outcome="${k}">${STATUSES[k].label}</button>`
@@ -305,6 +309,17 @@
     save(agent, data);
     render();
     toast('أُعيد الرقم إلى القائمة', () => restore(id, prev));
+  }
+
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); }
+    catch (_) {
+      const ta = Object.assign(document.createElement('textarea'), { value: text });
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      ta.remove();
+    }
+    toast('تم نسخ الرقم');
   }
 
   // ---------- Toast ----------
@@ -364,9 +379,10 @@
 
   // ---------- Events ----------
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-call],[data-open],[data-undo],[data-filter],[data-outcome],[data-close],[data-action]');
+    const t = e.target.closest('[data-copy],[data-call],[data-open],[data-undo],[data-filter],[data-outcome],[data-close],[data-action]');
     if (!t) return;
     const d = t.dataset;
+    if (d.copy) { copyText(d.copy); return; }
     if (d.call) {
       // Let the tel: link open the dialer, then show the outcome sheet waiting for the user's return.
       const id = d.call;
