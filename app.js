@@ -159,8 +159,8 @@
 
   // ---------- Password ----------
   // Simple gate in the browser — it stops casual access, it is not real security.
-  const PIN = '12345';
-  const unlockKey = (a) => `bt.unlocked.${a}`;
+  const PIN = 'akjlfhfkn7778';
+  const unlockKey = (a) => `bt.unlocked.v2.${a}`;
   const isUnlocked = (a) => { try { return localStorage.getItem(unlockKey(a)) === '1'; } catch (_) { return false; } };
   const lockEls = { screen: $('#lock'), title: $('#lock-title'), form: $('#lock-form'), pin: $('#pin'), err: $('#lock-err') };
 

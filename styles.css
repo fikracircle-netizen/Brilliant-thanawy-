@@ -155,7 +155,7 @@ a { color: inherit; text-decoration: none; }
 .lock-form label { font-weight: 700; font-size: 18px; margin-top: 8px; }
 #pin {
   width: 100%; max-width: 280px; height: 56px; border-radius: 14px; border: 1px solid var(--line);
-  background: #fff; text-align: center; font-size: 26px; letter-spacing: 8px; outline: none; direction: ltr;
+  background: #fff; text-align: center; font-size: 22px; letter-spacing: 3px; outline: none; direction: ltr;
 }
 #pin:focus { border-color: var(--blue); }
 .lock-err { margin: 0; color: var(--red); font-weight: 700; }

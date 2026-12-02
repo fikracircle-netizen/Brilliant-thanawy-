@@ -1,5 +1,5 @@
 // App shell only — contact data never goes through the cache (it lives in localStorage).
-const CACHE = 'bt-shell-v5';
+const CACHE = 'bt-shell-v6';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
